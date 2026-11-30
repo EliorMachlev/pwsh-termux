@@ -4,4 +4,4 @@
 #   pip-compile --allow-unsafe --generate-hashes --strip-extras requirements.in
 # Dependabot (pip, this directory) recompiles it when Hypothesis or its
 # dependencies have a new release.
-hypothesis==6.170.15
+hypothesis==6.170.17
