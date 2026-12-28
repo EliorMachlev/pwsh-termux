@@ -73,7 +73,7 @@ jobs:
       deb-sha256s: ${{ steps.verify.outputs.sha256s }}
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -134,7 +134,7 @@ jobs:
       bundle: ${{ steps.bundle.outputs.bundle }}
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -190,7 +190,7 @@ jobs:
       bundle: ${{ steps.sign.outputs.bundle }}
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           # The key is in this job: nothing may leave the runner except to
           # GitHub (the checkout, and the Actions service for logs and outputs).
@@ -283,7 +283,7 @@ jobs:
       contents: write          # push the signed tags of new .deb files and create their releases
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           # Artifacts and logs live in Azure storage accounts GitHub names itself.
           # Two steps need them: download-artifact (the .debs) and
@@ -390,7 +390,7 @@ jobs:
               --notes "Unofficial Termux repackaging of Microsoft PowerShell ${upstream} (package revision ${ver##*-}). What changed in PowerShell itself: https://github.com/PowerShell/PowerShell/releases/tag/${upstream_tag}. Install from the apt repository: https://pwsh-termux.machlev.org/install.html. Attached: the .deb, its SBOMs (CycloneDX and three SPDX files), SHA256SUMS, the build provenance (verify with gh attestation verify, see SECURITY.md), the signing key (fingerprints in FINGERPRINT.txt and SECURITY.md) and pwsh-termux-keyring.deb (with its SBOMs), the package the install line downloads."
           done
 
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: repo
           include-hidden-files: true   # .well-known/security.txt (.git and .github stay excluded)
@@ -408,7 +408,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           # The audit log of a successful run showed only api.github.com and
           # the *.actions.githubusercontent.com run services. No artifact
@@ -437,7 +437,7 @@ jobs:
       actions: write           # PUT .../actions/workflows/<file>/enable
     steps:
       - name: Harden the runner
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
